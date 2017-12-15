@@ -26,6 +26,15 @@ API app is simple flask app for performance comparison.
 
 All settings are stored in `settings.json`. you can change enviroments for you own service.
 
+
+### Docker
+
+Using dockerized images and dockerfiles.
+
+Check `app.py` and `settings.json` for docker run.
+
+![Docker ps -a](https://hconnect.hanyang.ac.kr/SW_studio2_2017/2015004584/raw/d2e2b745f433a8e52e77c9993f202db0407aed2f/results/docker%20process.png)
+
 ### API App (for performance comparison)
 Powered by flask, support simple RestfulAPI for performance comparison.
 
@@ -115,6 +124,22 @@ Check my results in `results` directory.
 
 The performance test of `mysql`, `arcus` and `nbase`.
 
+![mysql](https://hconnect.hanyang.ac.kr/SW_studio2_2017/2015004584/raw/aa3f8c9f4ddecd4cae0acded656ef8814e964c7d/results/mysql.png)
+
+*mysql ngrinder results*
+
+![arcus](https://hconnect.hanyang.ac.kr/SW_studio2_2017/2015004584/raw/aa3f8c9f4ddecd4cae0acded656ef8814e964c7d/results/arcus.png)
+
+*arcus ngrinder result*
+
+![nbase](https://hconnect.hanyang.ac.kr/SW_studio2_2017/2015004584/raw/aa3f8c9f4ddecd4cae0acded656ef8814e964c7d/results/nbase.png)
+
+*nbase ngrinder result*
+
+nBase-ARC is fastest because memory cache is faster than access raw db. Over 10 times faster than mysql. 
+Now that mysql is running too slow, arcus is slowing down.
+If you increase the experiment time or if mysql is fast enough, the acus will be even faster.
+
 ## Usage 
 
 Just run application, it uses docker service.
@@ -123,6 +148,14 @@ Just run application, it uses docker service.
 pip3 install -r api/requirements.txt
 
 python3 app.py start
+
+// To setup arcus memcached server
+docker exec -it arcus-admin /bin/bash -c /opt/install.sh
+
+// To setup hubblemon, each container
+docker exec -it arcus-memcached-1 /bin/bash -c /opt/install.sh
+docker exec -it mysql /bin/bash -c /opt/install.sh
+docker exec -it nbase-arc /bin/bash -c /opt/install.sh
 
 // You can run this command in other shell after above execution print `Docker started!`
 // Waiting hubblemon takes too long, You do not have to wait for hubblemon to start the api server.
@@ -134,9 +167,3 @@ for stop service,
 ```
 python3 app.py stop
 ```
-
-If api server waiting for redis connection too long, run below command
-```
-docker exec -d nbase-arc /bin/bash -c /root/install.sh
-```
-It's because initialize hubblemon process sometimes block redis running. So manually restart redis daemon.
