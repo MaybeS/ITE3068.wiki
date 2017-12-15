@@ -33,7 +33,7 @@ Using dockerized images and dockerfiles.
 
 Check `app.py` and `settings.json` for docker run.
 
-![Docker ps -a](https://hconnect.hanyang.ac.kr/SW_studio2_2017/2015004584/raw/d2e2b745f433a8e52e77c9993f202db0407aed2f/results/docker%20process.png)
+![Docker ps -a](https://github.com/MaybeS/ITE3068/blob/master/results/docker%20process.png?raw=true)
 
 ### API App (for performance comparison)
 Powered by flask, support simple RestfulAPI for performance comparison.
@@ -108,7 +108,7 @@ In settings.json, you can see `HUBBLEMON` environments. This port is the port wh
 - Arcus: 4585 
 - nBase-ARC:  4586
 
-![Running hubblemon on arcus](https://hconnect.hanyang.ac.kr/SW_studio2_2017/2015004584/raw/e34667b238f7897f84798aa97070f2b51741c6c9/results/hubblemon.png)
+![Running hubblemon on arcus](https://github.com/MaybeS/ITE3068/blob/master/results/hubblemon.png?raw=true)
 
 ### nGrinder Test
 
@@ -124,15 +124,15 @@ Check my results in `results` directory.
 
 The performance test of `mysql`, `arcus` and `nbase`.
 
-![mysql](https://hconnect.hanyang.ac.kr/SW_studio2_2017/2015004584/raw/aa3f8c9f4ddecd4cae0acded656ef8814e964c7d/results/mysql.png)
+![mysql](https://github.com/MaybeS/ITE3068/blob/master/results/mysql.png?raw=true)
 
 *mysql ngrinder results*
 
-![arcus](https://hconnect.hanyang.ac.kr/SW_studio2_2017/2015004584/raw/aa3f8c9f4ddecd4cae0acded656ef8814e964c7d/results/arcus.png)
+![arcus](https://github.com/MaybeS/ITE3068/blob/master/results/arcus.png?raw=true)
 
 *arcus ngrinder result*
 
-![nbase](https://hconnect.hanyang.ac.kr/SW_studio2_2017/2015004584/raw/aa3f8c9f4ddecd4cae0acded656ef8814e964c7d/results/nbase.png)
+![nbase](https://github.com/MaybeS/ITE3068/blob/master/results/nbase.png?raw=true)
 
 *nbase ngrinder result*
 
